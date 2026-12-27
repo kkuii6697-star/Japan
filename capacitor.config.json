@@ -1,0 +1,8 @@
+{
+  "appId": "com.nihongo.fourskills.my",
+  "appName": "Nihongo 4-Skills",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
