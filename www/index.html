@@ -660,7 +660,25 @@
       toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
     }
 
-    function speakJapanese(text, rate = 0.95) {
+    async function speakJapanese(text, rate = 0.95) {
+      const nativeTTS = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
+      if (nativeTTS) {
+        try {
+          await nativeTTS.stop().catch(() => {});
+          await nativeTTS.speak({
+            text: text,
+            lang: "ja-JP",
+            rate: rate,
+            pitch: 1.0,
+            volume: 1.0
+          });
+          return;
+        } catch (e) {
+          showToast("ဖုန်း TTS မှာ Japanese (ja-JP) အသံဖိုင် မရှိသေးပါ။ Settings တွင် ဒေါင်းလုဒ်ဆွဲပေးပါ။");
+          return;
+        }
+      }
+
       if (!("speechSynthesis" in window)) {
         showToast("ဒီ Browser မှာ အသံထွက်စနစ် (TTS) မပါသေးပါ။");
         return;
